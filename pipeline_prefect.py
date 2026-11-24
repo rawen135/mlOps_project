@@ -22,7 +22,16 @@ def run_cmd(cmd):
     subprocess.run([sys.executable, "-m"] + cmd, check=True)
 
 
+def run_system(cmd):
+    subprocess.run(cmd, check=True)
+
+
 # ---------- TASKS ----------
+@task(name="Récupérer le projet")
+def fetch_project():
+    run_system(["git", "pull", "origin", "main"])
+
+
 @task(name="Installer les dépendances")
 def install_dependencies():
     run_cmd(["pip", "install", "-r", "requirements.txt"])
@@ -81,6 +90,7 @@ def evaluate_model_task(model, X):
 # ---------- FLOWS ----------
 @flow(name="code")
 def code_flow():
+    fetch_project()
     install_dependencies()
     format_code()
     check_quality()
