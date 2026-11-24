@@ -4,3 +4,4 @@ __pycache__/
 kmeans_model.joblib
 adult_segmentation.csv
 cluster2.csv
+cluster2.csv
