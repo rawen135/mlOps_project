@@ -1,0 +1,176 @@
+Your deployments are being served and polling for scheduled runs!
+
+           Deployments           
+┌───────────────────────────────┐
+│ all/ml-pipeline-all           │
+│ train/ml-pipeline-train       │
+│ evaluate/ml-pipeline-evaluate │
+│ code/ml-pipeline-code         │
+└───────────────────────────────┘
+
+To trigger any of these deployments, use the following command:
+
+        $ prefect deployment run [DEPLOYMENT_NAME]
+
+You can also trigger your deployments via the Prefect UI: http://127.0.0.1:4200/deployments
+
+12:17:10.711 | INFO    | Flow run 'immortal-pudu' - Downloading flow code from storage at '.'
+12:17:12.135 | INFO    | Flow run 'immortal-pudu' - Beginning flow run 'immortal-pudu' for flow 'all'
+12:17:12.135 | INFO    | Flow run 'immortal-pudu' - View at http://127.0.0.1:4200/runs/flow-run/1b07879a-475c-47f8-ad90-6b9814b6bb29
+12:17:12.273 | INFO    | Flow run 'artichoke-squirrel' - Beginning subflow run 'artichoke-squirrel' for flow 'code'
+12:17:12.274 | INFO    | Flow run 'artichoke-squirrel' - View at http://127.0.0.1:4200/runs/flow-run/01b1d5e8-a740-4801-a43d-eefff436c9a8
+From https://github.com/rawen135/mlOps_project
+ * branch            main       -> FETCH_HEAD
+Already up to date.
+12:17:13.360 | INFO    | Task run 'Récupérer le projet-5c5' - Finished in state Completed()
+Requirement already satisfied: joblib==1.5.2 in /usr/lib/python3/dist-packages (from -r requirements.txt (line 1)) (1.5.2)
+Requirement already satisfied: numpy==2.3.5 in /usr/lib/python3/dist-packages (from -r requirements.txt (line 2)) (2.3.5)
+Requirement already satisfied: pandas==2.3.3 in /usr/lib/python3/dist-packages (from -r requirements.txt (line 3)) (2.3.3)
+Requirement already satisfied: scikit-learn==1.7.2 in /usr/lib/python3/dist-packages (from -r requirements.txt (line 4)) (1.7.2)
+Requirement already satisfied: prefect in ./venv/lib/python3.14/site-packages (from -r requirements.txt (line 6)) (3.9.4)
+Requirement already satisfied: black in ./venv/lib/python3.14/site-packages (from -r requirements.txt (line 7)) (26.10.1)
+Requirement already satisfied: flake8 in ./venv/lib/python3.14/site-packages (from -r requirements.txt (line 8)) (7.5.0)
+Requirement already satisfied: bandit in ./venv/lib/python3.14/site-packages (from -r requirements.txt (line 9)) (1.9.4)
+Requirement already satisfied: pytest in /usr/lib/python3/dist-packages (from -r requirements.txt (line 10)) (9.0.2)
+Requirement already satisfied: python-dateutil>=2.8.2 in /usr/lib/python3/dist-packages (from pandas==2.3.3->-r requirements.txt (line 3)) (2.9.0)
+Requirement already satisfied: pytz>=2020.1 in /usr/lib/python3/dist-packages (from pandas==2.3.3->-r requirements.txt (line 3)) (2025.2)
+Requirement already satisfied: scipy>=1.8.0 in /usr/lib/python3/dist-packages (from scikit-learn==1.7.2->-r requirements.txt (line 4)) (1.16.3)
+Requirement already satisfied: threadpoolctl>=3.1.0 in /usr/lib/python3/dist-packages (from scikit-learn==1.7.2->-r requirements.txt (line 4)) (3.6.0)
+Requirement already satisfied: aiosqlite<1.0.0,>=0.17.0 in ./venv/lib/python3.14/site-packages (from prefect->-r requirements.txt (line 6)) (0.22.1)
+Requirement already satisfied: alembic<2.0.0,>=1.7.5 in ./venv/lib/python3.14/site-packages (from prefect->-r requirements.txt (line 6)) (1.20.1)
+Requirement already satisfied: amplitude-analytics<2.0.0,>=1.2.1 in ./venv/lib/python3.14/site-packages (from prefect->-r requirements.txt (line 6)) (1.3.0)
+Requirement already satisfied: anyio<5.0.0,>=4.4.0 in ./venv/lib/python3.14/site-packages (from prefect->-r requirements.txt (line 6)) (4.16.0)
+Requirement already satisfied: apprise<3.0.0,>=2.2.0 in ./venv/lib/python3.14/site-packages (from prefect->-r requirements.txt (line 6)) (2.3.0)
+Requirement already satisfied: asgi-lifespan<3.0,>=1.0 in ./venv/lib/python3.14/site-packages (from prefect->-r requirements.txt (line 6)) (2.1.0)
+Requirement already satisfied: asyncpg<1.0.0,>=0.23 in ./venv/lib/python3.14/site-packages (from prefect->-r requirements.txt (line 6)) (0.32.0)
+Requirement already satisfied: cachetools<8.0,>=5.3 in ./venv/lib/python3.14/site-packages (from prefect->-r requirements.txt (line 6)) (7.3.3)
+Requirement already satisfied: certifi>=2026.10.19 in ./venv/lib/python3.14/site-packages (from prefect->-r requirements.txt (line 6)) (2026.11.20)
+Requirement already satisfied: click<9,>=8.0 in /usr/lib/python3/dist-packages (from prefect->-r requirements.txt (line 6)) (8.1.8)
+Requirement already satisfied: cloudpickle<4.0,>=2.0 in ./venv/lib/python3.14/site-packages (from prefect->-r requirements.txt (line 6)) (3.1.3)
+Requirement already satisfied: coolname<6.0.0,>=1.0.4 in ./venv/lib/python3.14/site-packages (from prefect->-r requirements.txt (line 6)) (5.0.0)
+Requirement already satisfied: cryptography>=36.0.1 in /usr/lib/python3/dist-packages (from prefect->-r requirements.txt (line 6)) (46.0.5)
+Requirement already satisfied: cyclopts>=4.8.0 in ./venv/lib/python3.14/site-packages (from prefect->-r requirements.txt (line 6)) (5.5.2)
+Requirement already satisfied: dateparser<2.0.0,>=1.1.1 in ./venv/lib/python3.14/site-packages (from prefect->-r requirements.txt (line 6)) (1.5.1)
+Requirement already satisfied: docker<8.0,>=4.0 in ./venv/lib/python3.14/site-packages (from prefect->-r requirements.txt (line 6)) (7.2.0)
+Requirement already satisfied: exceptiongroup>=1.0.0 in ./venv/lib/python3.14/site-packages (from prefect->-r requirements.txt (line 6)) (1.3.2)
+Requirement already satisfied: fastapi<0.151,>=0.139.0 in ./venv/lib/python3.14/site-packages (from prefect->-r requirements.txt (line 6)) (0.150.0)
+Requirement already satisfied: fsspec>=2022.5.0 in ./venv/lib/python3.14/site-packages (from prefect->-r requirements.txt (line 6)) (2026.9.0)
+Requirement already satisfied: graphviz>=0.20.1 in ./venv/lib/python3.14/site-packages (from prefect->-r requirements.txt (line 6)) (0.21)
+Requirement already satisfied: griffe<3.0.0,>=0.49.0 in ./venv/lib/python3.14/site-packages (from prefect->-r requirements.txt (line 6)) (2.4.1)
+Requirement already satisfied: httpcore<2.0.0,>=1.0.5 in ./venv/lib/python3.14/site-packages (from prefect->-r requirements.txt (line 6)) (1.0.9)
+Requirement already satisfied: httpx!=0.23.2,>=0.23 in ./venv/lib/python3.14/site-packages (from httpx[http2]!=0.23.2,>=0.23->prefect->-r requirements.txt (line 6)) (0.28.1)
+Requirement already satisfied: humanize<5.0.0,>=4.9.0 in ./venv/lib/python3.14/site-packages (from prefect->-r requirements.txt (line 6)) (4.17.0)
+Requirement already satisfied: jinja2-humanize-extension>=0.4.0 in ./venv/lib/python3.14/site-packages (from prefect->-r requirements.txt (line 6)) (0.4.0)
+Requirement already satisfied: jinja2<4.0.0,>=3.1.6 in /usr/lib/python3/dist-packages (from prefect->-r requirements.txt (line 6)) (3.1.6)
+Requirement already satisfied: jsonpatch<2.0,>=1.32 in /usr/lib/python3/dist-packages (from prefect->-r requirements.txt (line 6)) (1.32)
+Requirement already satisfied: jsonschema<5.0.0,>=4.18.0 in /usr/lib/python3/dist-packages (from prefect->-r requirements.txt (line 6)) (4.19.2)
+Requirement already satisfied: opentelemetry-api<2.0.0,>=1.27.0 in ./venv/lib/python3.14/site-packages (from prefect->-r requirements.txt (line 6)) (1.45.2)
+Requirement already satisfied: orjson<4.0,>=3.7 in ./venv/lib/python3.14/site-packages (from prefect->-r requirements.txt (line 6)) (3.13.0)
+Requirement already satisfied: packaging<27,>=21.3 in /usr/lib/python3/dist-packages (from prefect->-r requirements.txt (line 6)) (26.0)
+Requirement already satisfied: pathspec>=0.10.1 in /usr/lib/python3/dist-packages (from prefect->-r requirements.txt (line 6)) (1.0.4)
+Requirement already satisfied: pluggy>=1.6.0 in /usr/lib/python3/dist-packages (from prefect->-r requirements.txt (line 6)) (1.6.0)
+Requirement already satisfied: prometheus-client>=0.20.0 in ./venv/lib/python3.14/site-packages (from prefect->-r requirements.txt (line 6)) (0.26.0)
+Requirement already satisfied: pydantic!=2.11.0,!=2.11.1,!=2.11.2,!=2.11.3,!=2.11.4,<3.0.0,>=2.10.1 in ./venv/lib/python3.14/site-packages (from prefect->-r requirements.txt (line 6)) (2.14.4)
+Requirement already satisfied: pydantic-core<3.0.0,>=2.12.0 in ./venv/lib/python3.14/site-packages (from prefect->-r requirements.txt (line 6)) (2.50.5)
+Requirement already satisfied: pydantic-extra-types<3.0.0,>=2.8.2 in ./venv/lib/python3.14/site-packages (from prefect->-r requirements.txt (line 6)) (2.11.1)
+Requirement already satisfied: pydantic-settings<3.0.0,>=2.9.1 in ./venv/lib/python3.14/site-packages (from prefect->-r requirements.txt (line 6)) (2.16.3)
+Requirement already satisfied: pydocket>=0.27.2 in ./venv/lib/python3.14/site-packages (from prefect->-r requirements.txt (line 6)) (0.32.1)
+Requirement already satisfied: python-slugify<9.2,>=9 in ./venv/lib/python3.14/site-packages (from prefect->-r requirements.txt (line 6)) (9.1.3)
+Requirement already satisfied: pyyaml<7.0.0,>=5.4.1 in /usr/lib/python3/dist-packages (from prefect->-r requirements.txt (line 6)) (6.0.3)
+Requirement already satisfied: readchar<5.0.0,>=4.0.0 in ./venv/lib/python3.14/site-packages (from prefect->-r requirements.txt (line 6)) (4.2.2)
+Requirement already satisfied: rfc3339-validator<0.2.0,>=0.1.4 in ./venv/lib/python3.14/site-packages (from prefect->-r requirements.txt (line 6)) (0.1.4)
+Requirement already satisfied: rich<16.0,>=11.0 in /usr/lib/python3/dist-packages (from prefect->-r requirements.txt (line 6)) (13.9.4)
+Requirement already satisfied: ruamel-yaml!=0.19.0,>=0.17.0 in ./venv/lib/python3.14/site-packages (from prefect->-r requirements.txt (line 6)) (0.19.1)
+Requirement already satisfied: semver>=3.0.4 in ./venv/lib/python3.14/site-packages (from prefect->-r requirements.txt (line 6)) (3.1.2)
+Requirement already satisfied: sniffio<2.0.0,>=1.3.0 in ./venv/lib/python3.14/site-packages (from prefect->-r requirements.txt (line 6)) (1.3.1)
+Requirement already satisfied: sqlalchemy<3.0.0,>=2.0 in ./venv/lib/python3.14/site-packages (from sqlalchemy[asyncio]<3.0.0,>=2.0->prefect->-r requirements.txt (line 6)) (2.1.9)
+Requirement already satisfied: starlette>=1.0.1 in ./venv/lib/python3.14/site-packages (from prefect->-r requirements.txt (line 6)) (1.10.0)
+Requirement already satisfied: toml>=0.10.0 in ./venv/lib/python3.14/site-packages (from prefect->-r requirements.txt (line 6)) (0.10.2)
+Requirement already satisfied: typing-extensions<5.0.0,>=4.10.0 in ./venv/lib/python3.14/site-packages (from prefect->-r requirements.txt (line 6)) (4.16.0)
+Requirement already satisfied: uvicorn!=0.29.0,>=0.14.0 in ./venv/lib/python3.14/site-packages (from prefect->-r requirements.txt (line 6)) (0.54.0)
+Requirement already satisfied: websockets<17.0,>=15.0.1 in ./venv/lib/python3.14/site-packages (from prefect->-r requirements.txt (line 6)) (16.1.1)
+Requirement already satisfied: whenever<0.12.0,>=0.10.5 in ./venv/lib/python3.14/site-packages (from prefect->-r requirements.txt (line 6)) (0.11.0)
+Requirement already satisfied: Mako in ./venv/lib/python3.14/site-packages (from alembic<2.0.0,>=1.7.5->prefect->-r requirements.txt (line 6)) (1.4.3)
+Requirement already satisfied: idna>=2.8 in /usr/lib/python3/dist-packages (from anyio<5.0.0,>=4.4.0->prefect->-r requirements.txt (line 6)) (3.11)
+Requirement already satisfied: requests in /usr/lib/python3/dist-packages (from apprise<3.0.0,>=2.2.0->prefect->-r requirements.txt (line 6)) (2.32.5)
+Requirement already satisfied: urllib3 in /usr/lib/python3/dist-packages (from apprise<3.0.0,>=2.2.0->prefect->-r requirements.txt (line 6)) (2.6.3)
+Requirement already satisfied: requests-oauthlib in ./venv/lib/python3.14/site-packages (from apprise<3.0.0,>=2.2.0->prefect->-r requirements.txt (line 6)) (2.0.0)
+Requirement already satisfied: markdown in /usr/lib/python3/dist-packages (from apprise<3.0.0,>=2.2.0->prefect->-r requirements.txt (line 6)) (3.10.2)
+Requirement already satisfied: regex>=2024.9.11 in /usr/lib/python3/dist-packages (from dateparser<2.0.0,>=1.1.1->prefect->-r requirements.txt (line 6)) (2025.9.18)
+Requirement already satisfied: tzlocal>=0.2 in ./venv/lib/python3.14/site-packages (from dateparser<2.0.0,>=1.1.1->prefect->-r requirements.txt (line 6)) (5.4.5)
+Requirement already satisfied: typing-inspection>=0.4.2 in ./venv/lib/python3.14/site-packages (from fastapi<0.151,>=0.139.0->prefect->-r requirements.txt (line 6)) (0.4.5)
+Requirement already satisfied: annotated-doc>=0.0.2 in ./venv/lib/python3.14/site-packages (from fastapi<0.151,>=0.139.0->prefect->-r requirements.txt (line 6)) (0.0.7)
+Requirement already satisfied: griffecli==2.4.1 in ./venv/lib/python3.14/site-packages (from griffe<3.0.0,>=0.49.0->prefect->-r requirements.txt (line 6)) (2.4.1)
+Requirement already satisfied: griffelib==2.4.1 in ./venv/lib/python3.14/site-packages (from griffe<3.0.0,>=0.49.0->prefect->-r requirements.txt (line 6)) (2.4.1)
+Requirement already satisfied: colorama>=0.4 in ./venv/lib/python3.14/site-packages (from griffecli==2.4.1->griffe<3.0.0,>=0.49.0->prefect->-r requirements.txt (line 6)) (0.4.6)
+Requirement already satisfied: h11>=0.16 in ./venv/lib/python3.14/site-packages (from httpcore<2.0.0,>=1.0.5->prefect->-r requirements.txt (line 6)) (0.16.0)
+Requirement already satisfied: MarkupSafe>=2.0 in /usr/lib/python3/dist-packages (from jinja2<4.0.0,>=3.1.6->prefect->-r requirements.txt (line 6)) (3.0.3)
+Requirement already satisfied: jsonpointer>=1.9 in /usr/lib/python3/dist-packages (from jsonpatch<2.0,>=1.32->prefect->-r requirements.txt (line 6)) (2.4)
+Requirement already satisfied: attrs>=22.2.0 in /usr/lib/python3/dist-packages (from jsonschema<5.0.0,>=4.18.0->prefect->-r requirements.txt (line 6)) (25.4.0)
+Requirement already satisfied: jsonschema-specifications>=2023.03.6 in /usr/lib/python3/dist-packages (from jsonschema<5.0.0,>=4.18.0->prefect->-r requirements.txt (line 6)) (2023.12.1)
+Requirement already satisfied: referencing>=0.28.4 in /usr/lib/python3/dist-packages (from jsonschema<5.0.0,>=4.18.0->prefect->-r requirements.txt (line 6)) (0.36.2)
+Requirement already satisfied: rpds-py>=0.7.1 in /usr/lib/python3/dist-packages (from jsonschema<5.0.0,>=4.18.0->prefect->-r requirements.txt (line 6)) (0.27.1)
+Requirement already satisfied: annotated-types>=0.6.0 in ./venv/lib/python3.14/site-packages (from pydantic!=2.11.0,!=2.11.1,!=2.11.2,!=2.11.3,!=2.11.4,<3.0.0,>=2.10.1->prefect->-r requirements.txt (line 6)) (0.8.0)
+Requirement already satisfied: python-dotenv>=1.2.2 in ./venv/lib/python3.14/site-packages (from pydantic-settings<3.0.0,>=2.9.1->prefect->-r requirements.txt (line 6)) (1.2.4)
+Requirement already satisfied: text-unidecode>=1.3 in ./venv/lib/python3.14/site-packages (from python-slugify<9.2,>=9->prefect->-r requirements.txt (line 6)) (1.3)
+Requirement already satisfied: six in ./venv/lib/python3.14/site-packages (from rfc3339-validator<0.2.0,>=0.1.4->prefect->-r requirements.txt (line 6)) (1.17.0)
+Requirement already satisfied: markdown-it-py>=2.2.0 in /usr/lib/python3/dist-packages (from rich<16.0,>=11.0->prefect->-r requirements.txt (line 6)) (3.0.0)
+Requirement already satisfied: pygments<3.0.0,>=2.13.0 in /usr/lib/python3/dist-packages (from rich<16.0,>=11.0->prefect->-r requirements.txt (line 6)) (2.19.2)
+Requirement already satisfied: greenlet>=1 in ./venv/lib/python3.14/site-packages (from sqlalchemy[asyncio]<3.0.0,>=2.0->prefect->-r requirements.txt (line 6)) (3.5.6)
+Requirement already satisfied: mypy-extensions>=0.4.3 in ./venv/lib/python3.14/site-packages (from black->-r requirements.txt (line 7)) (1.2.0)
+Requirement already satisfied: platformdirs>=2 in /usr/lib/python3/dist-packages (from black->-r requirements.txt (line 7)) (4.9.4)
+Requirement already satisfied: pytokens~=0.4.0 in ./venv/lib/python3.14/site-packages (from black->-r requirements.txt (line 7)) (0.4.1)
+Requirement already satisfied: mccabe<0.8.0,>=0.7.0 in ./venv/lib/python3.14/site-packages (from flake8->-r requirements.txt (line 8)) (0.7.0)
+Requirement already satisfied: pycodestyle<2.16.0,>=2.15.0 in ./venv/lib/python3.14/site-packages (from flake8->-r requirements.txt (line 8)) (2.15.0)
+Requirement already satisfied: pyflakes<4.2.0,>=4.1.0 in ./venv/lib/python3.14/site-packages (from flake8->-r requirements.txt (line 8)) (4.1.0)
+Requirement already satisfied: stevedore>=1.20.0 in ./venv/lib/python3.14/site-packages (from bandit->-r requirements.txt (line 9)) (5.10.0)
+Requirement already satisfied: iniconfig>=1.0.1 in /usr/lib/python3/dist-packages (from pytest->-r requirements.txt (line 10)) (2.1.0)
+Requirement already satisfied: docstring-parser<4.0,>=0.15 in ./venv/lib/python3.14/site-packages (from cyclopts>=4.8.0->prefect->-r requirements.txt (line 6)) (0.18.0)
+Requirement already satisfied: rich-rst<3,>=2.0.1 in ./venv/lib/python3.14/site-packages (from cyclopts>=4.8.0->prefect->-r requirements.txt (line 6)) (2.2.0)
+Requirement already satisfied: h2<5,>=3 in ./venv/lib/python3.14/site-packages (from httpx[http2]!=0.23.2,>=0.23->prefect->-r requirements.txt (line 6)) (4.4.1)
+Requirement already satisfied: hyperframe<7,>=6.1 in ./venv/lib/python3.14/site-packages (from h2<5,>=3->httpx[http2]!=0.23.2,>=0.23->prefect->-r requirements.txt (line 6)) (6.1.0)
+Requirement already satisfied: hpack<5,>=4.2 in ./venv/lib/python3.14/site-packages (from h2<5,>=3->httpx[http2]!=0.23.2,>=0.23->prefect->-r requirements.txt (line 6)) (4.2.0)
+Requirement already satisfied: mdurl~=0.1 in /usr/lib/python3/dist-packages (from markdown-it-py>=2.2.0->rich<16.0,>=11.0->prefect->-r requirements.txt (line 6)) (0.1.2)
+Requirement already satisfied: burner-redis>=0.1.7 in ./venv/lib/python3.14/site-packages (from pydocket>=0.27.2->prefect->-r requirements.txt (line 6)) (0.1.7)
+Requirement already satisfied: cronsim>=2.6 in ./venv/lib/python3.14/site-packages (from pydocket>=0.27.2->prefect->-r requirements.txt (line 6)) (2.9)
+Requirement already satisfied: py-key-value-aio>=0.3.0 in ./venv/lib/python3.14/site-packages (from py-key-value-aio[memory,redis]>=0.3.0->pydocket>=0.27.2->prefect->-r requirements.txt (line 6)) (0.5.0)
+Requirement already satisfied: python-json-logger>=2.0.7 in ./venv/lib/python3.14/site-packages (from pydocket>=0.27.2->prefect->-r requirements.txt (line 6)) (4.2.0)
+Requirement already satisfied: redis>=6.2 in ./venv/lib/python3.14/site-packages (from pydocket>=0.27.2->prefect->-r requirements.txt (line 6)) (8.2.0)
+Requirement already satisfied: typer>=0.15.1 in ./venv/lib/python3.14/site-packages (from pydocket>=0.27.2->prefect->-r requirements.txt (line 6)) (0.29.2)
+Requirement already satisfied: uncalled-for>=0.6.0 in ./venv/lib/python3.14/site-packages (from pydocket>=0.27.2->prefect->-r requirements.txt (line 6)) (0.6.2)
+Requirement already satisfied: beartype>=0.20.0 in ./venv/lib/python3.14/site-packages (from py-key-value-aio>=0.3.0->py-key-value-aio[memory,redis]>=0.3.0->pydocket>=0.27.2->prefect->-r requirements.txt (line 6)) (0.23.1)
+Requirement already satisfied: chardet>=3.0.2 in /usr/lib/python3/dist-packages (from requests->apprise<3.0.0,>=2.2.0->prefect->-r requirements.txt (line 6)) (5.2.0)
+Requirement already satisfied: shellingham>=1.3.0 in ./venv/lib/python3.14/site-packages (from typer>=0.15.1->pydocket>=0.27.2->prefect->-r requirements.txt (line 6)) (1.5.4)
+Requirement already satisfied: oauthlib>=3.0.0 in /usr/lib/python3/dist-packages (from requests-oauthlib->apprise<3.0.0,>=2.2.0->prefect->-r requirements.txt (line 6)) (3.3.1)
+12:17:14.298 | INFO    | Task run 'Installer les dépendances-67f' - Finished in state Completed()
+All done! ✨ 🍰 ✨
+3 files left unchanged.
+12:17:14.460 | INFO    | Task run 'Formatage du code-b0f' - Finished in state Completed()
+12:17:14.654 | INFO    | Task run 'Qualité du code-235' - Finished in state Completed()
+12:17:14.814 | INFO    | Task run 'Sécurité du code-764' - Finished in state Completed()
+..                                                                       [100%]
+2 passed in 0.65s
+12:17:16.152 | INFO    | Task run 'Tests unitaires-fd0' - Finished in state Completed()
+12:17:16.178 | INFO    | Flow run 'artichoke-squirrel' - Finished in state Completed()
+12:17:16.335 | INFO    | Task run 'Préparation des données-5aa' - Finished in state Completed()
+12:17:16.738 | INFO    | Task run 'Entraînement du modèle-e6c' - Finished in state Completed()
+12:17:16.748 | INFO    | Task run 'Sauvegarder le modèle-b25' - Finished in state Completed()
+12:17:17.056 | INFO    | Task run 'Évaluer le modèle-fc4' - Finished in state Completed()
+12:17:17.080 | INFO    | Flow run 'immortal-pudu' - Finished in state Completed()
+Modèle sauvegardé : kmeans_model.joblib
+Silhouette     : 0.303
+Davies-Bouldin : 1.138 (plus petit = mieux)
+Tailles        : {0: 1519, 1: 15942, 2: 2707, 3: 12369}
+13:45:33.704 | WARNING | prefect.FlowRunCancellingObserver - The FlowRunCancellingObserver websocket failed with an exception. Switching to polling mode until it reconnects.
+Traceback (most recent call last):
+  File "/home/rawen_aouina/ml_project/venv/lib/python3.14/site-packages/prefect/_internal/_observation_delivery.py", line 334, in _consume
+    async for event in self._subscriber:
+        self._on_event(event)
+  File "/home/rawen_aouina/ml_project/venv/lib/python3.14/site-packages/prefect/events/clients.py", line 903, in __anext__
+    message = orjson.loads(await self._websocket.recv())
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rawen_aouina/ml_project/venv/lib/python3.14/site-packages/websockets/asyncio/connection.py", line 324, in recv
+    raise self.protocol.close_exc from self.recv_exc
+websockets.exceptions.ConnectionClosedError: no close frame received or sent
+13:45:54.193 | INFO    | prefect.runner - SIGTERM received, initiating graceful shutdown...
+13:45:54.197 | INFO    | prefect.runner - Pausing all deployments...

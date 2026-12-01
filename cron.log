@@ -1,0 +1,7 @@
+Creating flow run for deployment 'all/ml-pipeline-all'...
+Created flow run 'immortal-pudu'.
+└── UUID: 1b07879a-475c-47f8-ad90-6b9814b6bb29
+└── Parameters: {}
+└── Job Variables: {}
+└── Scheduled start time: 2026-11-24 12:17:02 CET (now)
+└── URL: http://127.0.0.1:4200/runs/flow-run/1b07879a-475c-47f8-ad90-6b9814b6bb29

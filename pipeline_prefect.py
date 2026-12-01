@@ -11,9 +11,10 @@ from model_pipeline import (
     evaluate_model,
     save_model,
     load_model,
+    predict_income,
 )
 
-FILES = ["model_pipeline.py", "main.py", "pipeline_prefect.py"]
+FILES = ["model_pipeline.py", "main.py", "pipeline_prefect.py", "app.py"]
 DATA_PATH = "adult.data"
 MODEL_PATH = "kmeans_model.joblib"
 
@@ -87,6 +88,32 @@ def evaluate_model_task(model, X):
     return evaluate_model(model, X)
 
 
+@task(name="Tester la prédiction")
+def test_prediction_task():
+    sample_data = {
+        "age": 39,
+        "education-num": 13,
+        "marital-status": "Never-married",
+        "sex": "Male",
+        "capital-gain": 2174,
+        "capital-loss": 0,
+        "hours-per-week": 40,
+    }
+    res = predict_income(sample_data, MODEL_PATH)
+    pred_int = 1 if res["income"] == ">50K" else 0
+    if pred_int == 1:
+        msg = f"Revenu annuel estimé supérieur à 50K$ (Cluster {res['cluster']} - {res['prob_over_50k']}% de >50K)"
+    else:
+        msg = f"Revenu annuel estimé inférieur ou égal à 50K$ (Cluster {res['cluster']} - {res['prob_over_50k']}% de >50K)"
+    print(f"Résultat du test : {msg}")
+    return {"prediction": pred_int, "income": res["income"], "message": msg}
+
+
+@task(name="Lancer FastAPI")
+def start_api_task():
+    run_cmd(["uvicorn", "app:app", "--reload", "--host", "0.0.0.0", "--port", "8000"])
+
+
 # ---------- FLOWS ----------
 @flow(name="code")
 def code_flow():
@@ -105,6 +132,7 @@ def all_flow():
     model = train_model_task(X)
     save_model_task(model, scaler)
     evaluate_model_task(model, X)
+    test_prediction_task()
 
 
 @flow(name="train")
@@ -121,12 +149,24 @@ def evaluate_flow():
     evaluate_model_task(bundle["model"], X)
 
 
+@flow(name="predict")
+def predict_flow():
+    return test_prediction_task()
+
+
+@flow(name="api")
+def api_flow():
+    install_dependencies()
+    test_prediction_task()
+    start_api_task()
+
+
 # ---------- CLI ----------
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "--flow",
-        choices=["all", "train", "entrainement", "evaluate", "code"],
+        choices=["all", "train", "entrainement", "evaluate", "code", "predict", "api"],
         required=True,
     )
     args = parser.parse_args()
@@ -136,5 +176,7 @@ if __name__ == "__main__":
         "entrainement": train_flow,
         "evaluate": evaluate_flow,
         "code": code_flow,
+        "predict": predict_flow,
+        "api": api_flow,
     }
     flows[args.flow]()

@@ -121,3 +121,78 @@ def export_clusters(df, labels, path="adult_segmentation.csv"):
     out.to_csv(path, index=False)
     print(f"Export : {path} {out.shape}")
     return out
+
+
+def predict_cluster(data: dict, model_path="kmeans_model.joblib") -> int:
+    """Prédit le cluster d'un individu à partir d'un dictionnaire de données brutes."""
+    bundle = load_model(model_path)
+    model = bundle["model"]
+    scaler = bundle["scaler"]
+    features = bundle["features"]
+
+    df = pd.DataFrame([data])
+    df["capital_gain_log"] = np.log1p(df["capital-gain"])
+    df["capital_loss_log"] = np.log1p(df["capital-loss"])
+    capital_net = df["capital-gain"] - df["capital-loss"]
+    df["capital_net_log"] = np.sign(capital_net) * np.log1p(capital_net.abs())
+    df["married"] = df["marital-status"].astype(str).str.startswith("Married").astype(int)
+    df["sex_enc"] = df["sex"].map({"Female": 0, "Male": 1}).fillna(0)
+
+    X = pd.DataFrame(scaler.transform(df[features]), columns=features)
+    cluster = model.predict(X)[0]
+    return int(cluster)
+
+
+_CLUSTER_INCOME_MAP = None
+
+
+def get_cluster_income_map(model, scaler, features, data_path="adult.data"):
+    """Associe chaque cluster à la classe de revenu majoritaire ('>50K' ou '<=50K')."""
+    global _CLUSTER_INCOME_MAP
+    if _CLUSTER_INCOME_MAP is not None:
+        return _CLUSTER_INCOME_MAP
+
+    df, X, _ = prepare_data(data_path)
+    X_scaled = pd.DataFrame(scaler.transform(df[features]), columns=features)
+    clusters = model.predict(X_scaled)
+    df["cluster"] = clusters
+    df["income_clean"] = df["income"].astype(str).str.strip().str.rstrip(".")
+
+    mapping = {}
+    for c_id, group in df.groupby("cluster"):
+        majority_income = group["income_clean"].value_counts().idxmax()
+        pct_over_50k = round((group["income_clean"] == ">50K").mean() * 100, 1)
+        mapping[int(c_id)] = {
+            "income": majority_income,
+            "prob_over_50k": pct_over_50k,
+        }
+    _CLUSTER_INCOME_MAP = mapping
+    return mapping
+
+
+def predict_income(data: dict, model_path="kmeans_model.joblib") -> dict:
+    """Prédit le cluster et déduit si le revenu est '>50K' ou '<=50K'."""
+    bundle = load_model(model_path)
+    model = bundle["model"]
+    scaler = bundle["scaler"]
+    features = bundle["features"]
+
+    df = pd.DataFrame([data])
+    df["capital_gain_log"] = np.log1p(df["capital-gain"])
+    df["capital_loss_log"] = np.log1p(df["capital-loss"])
+    capital_net = df["capital-gain"] - df["capital-loss"]
+    df["capital_net_log"] = np.sign(capital_net) * np.log1p(capital_net.abs())
+    df["married"] = df["marital-status"].astype(str).str.startswith("Married").astype(int)
+    df["sex_enc"] = df["sex"].map({"Female": 0, "Male": 1}).fillna(0)
+
+    X = pd.DataFrame(scaler.transform(df[features]), columns=features)
+    cluster_id = int(model.predict(X)[0])
+
+    income_map = get_cluster_income_map(model, scaler, features)
+    info = income_map.get(cluster_id, {"income": "<=50K", "prob_over_50k": 0.0})
+
+    return {
+        "cluster": cluster_id,
+        "income": info["income"],
+        "prob_over_50k": info["prob_over_50k"],
+    }
