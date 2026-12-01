@@ -3,10 +3,16 @@
 import numpy as np
 import pandas as pd
 import joblib
+import mlflow
+import mlflow.sklearn
 from sklearn.impute import SimpleImputer
 from sklearn.preprocessing import StandardScaler
 from sklearn.cluster import KMeans
 from sklearn.metrics import silhouette_score, davies_bouldin_score
+
+# Configuration de MLflow
+mlflow.set_tracking_uri("http://127.0.0.1:5000")
+mlflow.set_experiment("Adult_KMeans_Segmentation")
 
 RANDOM_STATE = 42
 COLS = [
@@ -81,22 +87,48 @@ def prepare_data(path="adult.data"):
 
 
 def train_model(X, k=4):
-    """Entraîne un K-Means à k clusters et renvoie le modèle."""
+    """Entraîne un K-Means à k clusters et enregistre le run dans MLflow."""
     if k < 2:
         raise ValueError("k doit être >= 2")
-    return KMeans(n_clusters=k, n_init=20, random_state=RANDOM_STATE).fit(X)
+
+    if mlflow.active_run() is not None:
+        mlflow.end_run()
+
+    mlflow.start_run(run_name=f"KMeans_k_{k}")
+
+    n_init = 20
+    mlflow.log_param("n_clusters", k)
+    mlflow.log_param("n_init", n_init)
+    mlflow.log_param("random_state", RANDOM_STATE)
+    mlflow.log_param("features_count", len(FEATURES))
+
+    model = KMeans(n_clusters=k, n_init=n_init, random_state=RANDOM_STATE).fit(X)
+
+    mlflow.sklearn.log_model(model, artifact_path="kmeans_model")
+    return model
 
 
 def evaluate_model(model, X):
-    """Calcule silhouette, Davies-Bouldin et tailles des clusters."""
+    """Calcule silhouette, Davies-Bouldin, tailles des clusters et log dans MLflow."""
     labels = model.labels_
+    sil_score = float(
+        silhouette_score(X, labels, sample_size=5000, random_state=RANDOM_STATE)
+    )
+    db_score = float(davies_bouldin_score(X, labels))
+    tailles = pd.Series(labels).value_counts().sort_index().to_dict()
+
     metrics = {
-        "silhouette": float(
-            silhouette_score(X, labels, sample_size=5000, random_state=RANDOM_STATE)
-        ),
-        "davies_bouldin": float(davies_bouldin_score(X, labels)),
-        "tailles": pd.Series(labels).value_counts().sort_index().to_dict(),
+        "silhouette": sil_score,
+        "davies_bouldin": db_score,
+        "tailles": tailles,
     }
+
+    if mlflow.active_run() is not None:
+        mlflow.log_metric("silhouette", sil_score)
+        mlflow.log_metric("davies_bouldin", db_score)
+        for cluster_id, count in tailles.items():
+            mlflow.log_metric(f"cluster_{cluster_id}_size", count)
+
     print(f"Silhouette     : {metrics['silhouette']:.3f}")
     print(f"Davies-Bouldin : {metrics['davies_bouldin']:.3f} (plus petit = mieux)")
     print(f"Tailles        : {metrics['tailles']}")
@@ -104,8 +136,10 @@ def evaluate_model(model, X):
 
 
 def save_model(model, scaler, path="kmeans_model.joblib"):
-    """Sauvegarde le modèle + le scaler (indispensable pour réutiliser le modèle)."""
+    """Sauvegarde le modèle + le scaler et l'ajoute comme artefact MLflow."""
     joblib.dump({"model": model, "scaler": scaler, "features": FEATURES}, path)
+    if mlflow.active_run() is not None:
+        mlflow.log_artifact(path)
     print(f"Modèle sauvegardé : {path}")
 
 
@@ -115,10 +149,15 @@ def load_model(path="kmeans_model.joblib"):
 
 
 def export_clusters(df, labels, path="adult_segmentation.csv"):
-    """Ajoute les clusters au dataframe et exporte en CSV (ex. pour isoler un cluster)."""
+    """Ajoute les clusters au dataframe, exporte en CSV et log l'artefact MLflow."""
     out = df[FEATURES].copy()
     out["cluster"] = labels
     out.to_csv(path, index=False)
+
+    if mlflow.active_run() is not None:
+        mlflow.log_artifact(path)
+        mlflow.end_run()
+
     print(f"Export : {path} {out.shape}")
     return out
 
